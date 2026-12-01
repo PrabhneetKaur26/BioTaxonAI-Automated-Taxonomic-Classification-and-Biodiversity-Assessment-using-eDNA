@@ -42,11 +42,11 @@ def render():
         ("Priority Novel Taxa", f"{priority_novel}", "Robust candidates", "#F43F5E", "Top anomaly candidates confirmed at >=3 stations with >=50 reads"),
     ])
 
-    col1, col2 = st.columns([1.1, 0.9], gap="large")
+    col1, col2 = st.columns([1.1, 0.9], gap="medium")
 
     with col1:
         with st.container(key="card-comp"):
-            ui.card_header("Dataset Taxonomic Composition", "498 ASVs summarized by OBIS reference taxonomy (used for validation only)", badge="Ground Truth Validation")
+            ui.card_header("Dataset Taxonomic Composition", f"{total_asvs:,} ASVs summarized by OBIS reference taxonomy (used for validation only)", badge="Ground Truth Validation")
             group_counts = master["major_group"].value_counts().to_dict()
             ui.group_stack(group_counts)
             ui.note(
@@ -67,7 +67,7 @@ def render():
                 1. **Alignment-Free K-mer Encoding:** Deconstructs each sequence into 4-mer frequencies ($4^4 = 256$ features), invariant to length and sequencing orientation.
                 2. **Dimensionality Reduction:** 20 PCA components capture ~70% of genetic variance across sequences.
                 3. **Stability-Gated Clustering:** Automated subsampling stability evaluation identifies optimal cluster granularity ($k=9$).
-                4. **Depth-Corrected Biodiversity:** Rarefaction and Shannon/Simpson indices overcome sequencing depth variation across stations.
+                4. **Depth-Corrected Biodiversity:** Analytical rarefaction and Shannon diversity overcome sequencing depth variation across stations.
                 5. **Dual-Detector Novelty Screening:** Isolation Forest + LOF isolates genetically anomalous reads, filtering artefacts by spatial persistence.
                 """
             )
