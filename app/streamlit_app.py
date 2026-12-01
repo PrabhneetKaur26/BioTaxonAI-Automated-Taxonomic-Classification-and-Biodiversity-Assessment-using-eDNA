@@ -12,7 +12,7 @@ import streamlit as st  # noqa: E402
 from app import nav, ui  # noqa: E402
 from src.edna import store  # noqa: E402
 
-st.set_page_config(page_title="BioTaxonAI", page_icon="🧬", layout="wide")
+st.set_page_config(page_title="BioTaxonAI", page_icon="🧬", layout="wide", initial_sidebar_state="expanded")
 ui.apply_style()
 
 if not store.results_available():
